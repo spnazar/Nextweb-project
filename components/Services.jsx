@@ -4,50 +4,52 @@ const MARQUEE_ITEMS = [
   'Neural Networks', 'LLM Fine-Tuning', 'RAG Pipelines', 'Vector Search',
   'Auto-Scaling', 'Real-Time Inference', 'Model Monitoring', 'Edge Deployment',
 ]
-// Double the array for seamless loop
 const MARQUEE_DOUBLED = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
 
 const SOLUTIONS = [
   {
     tag:   'Enterprise',
     title: 'AI at Scale',
-    desc:  'Deploy production-grade models to millions of users without worrying about infrastructure. We handle the hard parts.',
-    accent: '#9B4DFF',
-    tagBg:  'rgba(155,77,255,.12)',
-    tagBorder: 'rgba(155,77,255,.25)',
-    glow:   'rgba(155,77,255,.12)',
+    desc:  'Deploy production-grade models to millions of users without worrying about infrastructure. We handle the hard parts so you can focus on building.',
+    accent:      '#9B4DFF',
+    tagBg:       'rgba(155,77,255,.12)',
+    tagBorder:   'rgba(155,77,255,.28)',
+    glowColor:   'rgba(155,77,255,.12)',
   },
   {
     tag:   'Startup',
     title: 'Zero to Shipped',
-    desc:  'Prototype to production in days, not months. Pre-built templates, no DevOps required, pay only for what you use.',
-    accent: '#FF2D78',
-    tagBg:  'rgba(255,45,120,.12)',
-    tagBorder: 'rgba(255,45,120,.25)',
-    glow:   'rgba(255,45,120,.12)',
+    desc:  'Prototype to production in days, not months. Pre-built templates, no DevOps required — pay only for what you use.',
+    accent:      '#FF2D78',
+    tagBg:       'rgba(255,45,120,.12)',
+    tagBorder:   'rgba(255,45,120,.28)',
+    glowColor:   'rgba(255,45,120,.12)',
   },
   {
     tag:   'Research',
     title: 'Frontier Experiments',
     desc:  'Access cutting-edge compute for training and evaluation. Seamless experiment tracking and reproducibility built in.',
-    accent: '#00E5FF',
-    tagBg:  'rgba(0,229,255,.1)',
-    tagBorder: 'rgba(0,229,255,.2)',
-    glow:   'rgba(0,229,255,.1)',
+    accent:      '#00E5FF',
+    tagBg:       'rgba(0,229,255,.1)',
+    tagBorder:   'rgba(0,229,255,.22)',
+    glowColor:   'rgba(0,229,255,.08)',
   },
 ]
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="solutions-heading" className="relative py-20 overflow-hidden">
-
-      {/* ── Marquee ── */}
-      <div className="overflow-hidden border-y border-white/[0.07] py-3.5 mb-24" aria-hidden="true">
+    <section
+      id="services"
+      aria-labelledby="solutions-heading"
+      className="relative py-20 overflow-hidden"
+    >
+      {/* ── Marquee with fade edges ── */}
+      <div className="overflow-hidden border-y border-white/[0.07] py-3.5 mb-24 marquee-fade" aria-hidden="true">
         <div className="flex animate-marquee gap-8 whitespace-nowrap">
           {MARQUEE_DOUBLED.map((item, i) => (
             <div key={i} className="flex items-center gap-4 flex-shrink-0">
               <span className="font-mono text-xs uppercase tracking-[.15em] text-white/28">{item}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-violet flex-shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-violet flex-shrink-0 opacity-60" />
             </div>
           ))}
         </div>
@@ -66,13 +68,16 @@ export default function Services() {
           <span className="inline-block font-mono text-xs tracking-[.2em] uppercase text-brand-pink mb-4">
             Solutions
           </span>
-          <h2 id="solutions-heading" className="font-display text-4xl sm:text-5xl font-extrabold text-white">
+          <h2
+            id="solutions-heading"
+            className="font-display text-4xl sm:text-5xl font-extrabold text-white"
+          >
             Pick your <span className="gradient-text">growth path</span>
           </h2>
         </motion.div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* ✅ id="solutions" — якорь из navbar теперь работает */}
+        <div id="solutions" className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {SOLUTIONS.map((s, i) => (
             <motion.article
               key={s.tag}
@@ -80,16 +85,13 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -10, transition: { duration: 0.25 } }}
+              whileHover={{ y: -10, transition: { duration: 0.22 } }}
               className="group relative p-8 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-brand-card to-brand-dark overflow-hidden"
             >
-              {/* Hover glow overlay */}
-              <motion.div
-                className="pointer-events-none absolute inset-0"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-                style={{ background: `radial-gradient(circle at 50% 0%, ${s.glow} 0%, transparent 60%)` }}
+              {/* Hover glow */}
+              <div
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{ background: `radial-gradient(circle at 50% 0%, ${s.glowColor} 0%, transparent 65%)` }}
               />
 
               <span
@@ -104,11 +106,11 @@ export default function Services() {
 
               <a
                 href="#cta"
-                className="group/link flex items-center gap-2 text-sm font-medium"
+                className="group/link flex items-center gap-2 text-sm font-medium transition-gap"
                 style={{ color: s.accent }}
               >
                 Learn more
-                <span className="group-hover/link:translate-x-1 transition-transform duration-200 inline-block">→</span>
+                <span className="group-hover/link:translate-x-1.5 transition-transform duration-200 inline-block">→</span>
               </a>
             </motion.article>
           ))}

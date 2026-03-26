@@ -5,6 +5,6 @@ const nextConfig = {
     formats: ['image/webp'],
   },
   compress: true,
-};
+}
 
-module.exports = nextConfig;
+module.exports = nextConfig

@@ -2,27 +2,29 @@ import { motion } from 'framer-motion'
 
 export default function CTA() {
   return (
-    <section id="cta" aria-label="Call to action — get started for free" className="relative py-24 overflow-hidden">
+    <section
+      id="cta"
+      aria-label="Call to action — get started for free"
+      className="relative py-24 overflow-hidden"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7 }}
-          className="relative rounded-3xl border border-white/10 overflow-hidden text-center px-8 py-16 sm:px-16 sm:py-20"
+          className="relative rounded-3xl border border-white/[0.1] overflow-hidden text-center px-8 py-16 sm:px-16 sm:py-20"
           style={{
-            background: 'linear-gradient(135deg, rgba(155,77,255,.08), rgba(255,45,120,.05))',
-            boxShadow:  '0 0 80px rgba(155,77,255,.14)',
+            background:  'linear-gradient(135deg, rgba(155,77,255,.08), rgba(255,45,120,.05))',
+            boxShadow:   '0 0 80px rgba(155,77,255,.13)',
           }}
         >
-          {/* Spinning decoration rings */}
+          {/* ✅ Spinning rings via Tailwind animate classes — не инлайн-стили */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="w-96 h-96 rounded-full border border-brand-violet/10 animate-spin-slow" />
+            <div className="w-96 h-96 rounded-full border border-brand-violet/[0.1] animate-spin-slow" />
           </div>
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="w-72 h-72 rounded-full border border-brand-pink/10"
-              style={{ animation: 'spinSlow 28s linear infinite reverse' }} />
+            <div className="w-72 h-72 rounded-full border border-brand-pink/[0.1] animate-spin-slow-r" />
           </div>
 
           <div className="relative z-10">
@@ -65,17 +67,21 @@ export default function CTA() {
               transition={{ delay: 0.5 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              <a href="#"
-                className="px-8 py-4 rounded-full bg-gradient-to-r from-brand-pink to-brand-violet text-white text-sm font-medium hover:opacity-90 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(155,77,255,.4)] transition-all duration-200">
+              <a
+                href="https://github.com/spnazar"
+                className="px-8 py-4 rounded-full bg-gradient-to-r from-brand-pink to-brand-violet text-white text-sm font-medium hover:opacity-90 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(155,77,255,.4)] transition-all duration-200"
+              >
                 Get started free →
               </a>
-              <a href="#"
-                className="px-8 py-4 rounded-full border border-white/20 text-white text-sm font-medium hover:bg-white/5 hover:-translate-y-0.5 transition-all duration-200">
+              <a
+                href="#"
+                className="px-8 py-4 rounded-full border border-white/20 text-white text-sm font-medium hover:bg-white/5 hover:border-white/35 hover:-translate-y-0.5 transition-all duration-200"
+              >
                 Book a demo
               </a>
             </motion.div>
 
-            <p className="mt-6 font-mono text-xs uppercase tracking-[.1em] text-white/22">
+            <p className="mt-6 font-mono text-[0.65rem] uppercase tracking-[.1em] text-white/20">
               No credit card · Cancel anytime · GDPR compliant
             </p>
           </div>

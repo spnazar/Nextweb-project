@@ -20,26 +20,7 @@ module.exports = {
           card:   '#0D0D1F',
         },
       },
-      backgroundImage: {
-        'grid-pattern':
-          "linear-gradient(rgba(155,77,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(155,77,255,0.05) 1px, transparent 1px)",
-      },
-      backgroundSize: {
-        'grid': '60px 60px',
-      },
       keyframes: {
-        float: {
-          '0%,100%': { transform: 'translateY(0px)' },
-          '50%':     { transform: 'translateY(-18px)' },
-        },
-        floatB: {
-          '0%,100%': { transform: 'translateY(0px)' },
-          '50%':     { transform: 'translateY(-24px)' },
-        },
-        pulseRing: {
-          '0%,100%': { transform: 'scale(1)', opacity: '0.5' },
-          '50%':     { transform: 'scale(1.08)', opacity: '0.9' },
-        },
         marquee: {
           '0%':   { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
@@ -48,18 +29,30 @@ module.exports = {
           from: { transform: 'rotate(0deg)' },
           to:   { transform: 'rotate(360deg)' },
         },
+        spinSlowR: {
+          from: { transform: 'rotate(0deg)' },
+          to:   { transform: 'rotate(-360deg)' },
+        },
         glowPulse: {
           '0%,100%': { opacity: '0.4' },
           '50%':     { opacity: '0.85' },
         },
+        pulseRing: {
+          '0%,100%': { transform: 'scale(1)', opacity: '0.5' },
+          '50%':     { transform: 'scale(1.1)', opacity: '1' },
+        },
+        countUp: {
+          from: { opacity: '0', transform: 'translateY(10px)' },
+          to:   { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
-        'float':       'float 7s ease-in-out infinite',
-        'float-b':     'floatB 9s ease-in-out infinite',
-        'pulse-ring':  'pulseRing 3s ease-in-out infinite',
-        'marquee':     'marquee 28s linear infinite',
-        'spin-slow':   'spinSlow 20s linear infinite',
-        'glow-pulse':  'glowPulse 3s ease-in-out infinite',
+        'marquee':      'marquee 30s linear infinite',
+        'spin-slow':    'spinSlow 22s linear infinite',
+        'spin-slow-r':  'spinSlowR 30s linear infinite',
+        'glow-pulse':   'glowPulse 3s ease-in-out infinite',
+        'pulse-ring':   'pulseRing 2.5s ease-in-out infinite',
+        'count-up':     'countUp 0.6s ease forwards',
       },
     },
   },
